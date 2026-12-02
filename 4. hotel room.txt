@@ -1,0 +1,54 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int rooms[3][4] = {0};
+    int choice, floor, room;
+
+    do {
+        cout << "\n1. View Rooms";
+        cout << "\n2. Book Room";
+        cout << "\n3. Exit";
+        cout << "\nEnter choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1:
+                cout << "\n0 = Available, 1 = Booked\n";
+                for (int i = 0; i < 3; i++) {
+                    cout << "Floor " << i + 1 << ": ";
+                    for (int j = 0; j < 4; j++)
+                        cout << rooms[i][j] << " ";
+                    cout << endl;
+                }
+                break;
+
+            case 2:
+                cout << "Enter floor (1-3): ";
+                cin >> floor;
+                cout << "Enter room (1-4): ";
+                cin >> room;
+
+                if (floor >= 1 && floor <= 3 && room >= 1 && room <= 4) {
+                    if (rooms[floor - 1][room - 1] == 0) {
+                        rooms[floor - 1][room - 1] = 1;
+                        cout << "Room booked successfully!\n";
+                    } else {
+                        cout << "Room already booked!\n";
+                    }
+                } else {
+                    cout << "Invalid room number!\n";
+                }
+                break;
+
+            case 3:
+                cout << "Exiting system...\n";
+                break;
+
+            default:
+                cout << "Invalid choice!\n";
+        }
+    } while (choice != 3);
+
+    return 0;
+}

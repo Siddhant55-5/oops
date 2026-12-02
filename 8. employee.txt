@@ -1,0 +1,67 @@
+#include <iostream>
+using namespace std;
+
+class Personal {
+public:
+    string name, address;
+    int age;
+
+    void inputPersonal() {
+        cout << "Enter name: ";
+        cin >> name;
+        cout << "Enter age: ";
+        cin >> age;
+        cout << "Enter address: ";
+        cin >> address;
+    }
+};
+
+class Professional {
+public:
+    string company, designation;
+
+    void inputProfessional() {
+        cout << "Enter company: ";
+        cin >> company;
+        cout << "Enter designation: ";
+        cin >> designation;
+    }
+};
+
+class Academic {
+public:
+    string qualification;
+    float percentage;
+
+    void inputAcademic() {
+        cout << "Enter qualification: ";
+        cin >> qualification;
+        cout << "Enter percentage: ";
+        cin >> percentage;
+    }
+};
+
+class BioData : public Personal, public Professional, public Academic {
+public:
+    void display() {
+        cout << "\n--- Bio-Data ---";
+        cout << "\nName: " << name;
+        cout << "\nAge: " << age;
+        cout << "\nAddress: " << address;
+        cout << "\nCompany: " << company;
+        cout << "\nDesignation: " << designation;
+        cout << "\nQualification: " << qualification;
+        cout << "\nPercentage: " << percentage << endl;
+    }
+};
+
+int main() {
+    BioData b;
+
+    b.inputPersonal();
+    b.inputProfessional();
+    b.inputAcademic();
+    b.display();
+
+    return 0;
+}

@@ -1,0 +1,33 @@
+#include <iostream>
+using namespace std;
+
+class Vehicle {
+private:
+    string name;
+    string model;
+    int year;
+
+public:
+    void input() {
+        cout << "Enter vehicle name: ";
+        cin >> name;
+        cout << "Enter model: ";
+        cin >> model;
+        cout << "Enter year: ";
+        cin >> year;
+    }
+
+    void display() {
+        cout << "\nVehicle Name: " << name;
+        cout << "\nModel: " << model;
+        cout << "\nYear: " << year << endl;
+    }
+};
+
+int main() {
+    Vehicle v;
+    v.input();
+    v.display();
+
+    return 0;
+}

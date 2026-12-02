@@ -1,0 +1,82 @@
+#include <iostream>
+using namespace std;
+
+class Product {
+    string name;
+    double price;
+    int quantity;
+
+public:
+    Product() {
+        name = "Unknown";
+        price = 0;
+        quantity = 0;
+    }
+
+    Product(string n, double p, int q) {
+        name = n;
+        price = p;
+        quantity = q;
+    }
+
+    Product(string n, double p) {
+        name = n;
+        price = p;
+        quantity = 1;
+    }
+
+    double total() {
+        return price * quantity;
+    }
+
+    void display() {
+        cout << name << "\t" << price << "\t" << quantity
+             << "\t" << total() << endl;
+    }
+};
+
+int main() {
+    int n;
+    cout << "Enter number of products: ";
+    cin >> n;
+
+    Product *p = new Product[n];
+    string name;
+    double price;
+    int quantity;
+    double total = 0;
+
+    for (int i = 0; i < n; i++) {
+        cout << "\nEnter product name: ";
+        cin >> name;
+        cout << "Enter price: ";
+        cin >> price;
+        cout << "Enter quantity: ";
+        cin >> quantity;
+
+        p[i] = Product(name, price, quantity);
+    }
+
+    cout << "\n--- Invoice ---\n";
+    cout << "Name\tPrice\tQty\tTotal\n";
+
+    for (int i = 0; i < n; i++) {
+        p[i].display();
+        total += p[i].total();
+    }
+
+    double discount = 0;
+
+    if (total >= 5000)
+        discount = total * 0.10;
+    else if (total >= 2000)
+        discount = total * 0.05;
+
+    cout << "\nTotal Amount: " << total;
+    cout << "\nDiscount: " << discount;
+    cout << "\nFinal Amount: " << total - discount << endl;
+
+    delete[] p;
+
+    return 0;
+}

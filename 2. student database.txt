@@ -1,0 +1,117 @@
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Student
+{
+    string name, className, division, dob, bloodGroup, address, telephone, license;
+    int rollNo;
+    static int count;
+
+public:
+    Student()
+    {
+        name = "Unknown";
+        rollNo = 0;
+        className = "Unknown";
+        division = "Unknown";
+        dob = "Unknown";
+        bloodGroup = "Unknown";
+        address = "Unknown";
+        telephone = "Unknown";
+        license = "Unknown";
+        count++;
+    }
+
+    Student(string n, int r, string c, string d, string b, string bg, string a, string t, string l)
+    {
+        this->name = n;
+        this->rollNo = r;
+        this->className = c;
+        this->division = d;
+        this->dob = b;
+        this->bloodGroup = bg;
+        this->address = a;
+        this->telephone = t;
+        this->license = l;
+        count++;
+    }
+
+    Student(const Student &s)
+    {
+        name = s.name;
+        rollNo = s.rollNo;
+        className = s.className;
+        division = s.division;
+        dob = s.dob;
+        bloodGroup = s.bloodGroup;
+        address = s.address;
+        telephone = s.telephone;
+        license = s.license;
+        count++;
+    }
+
+    inline void display()
+    {
+        cout << "\nName: " << name;
+        cout << "\nRoll Number: " << rollNo;
+        cout << "\nClass: " << className;
+        cout << "\nDivision: " << division;
+        cout << "\nDate of Birth: " << dob;
+        cout << "\nBlood Group: " << bloodGroup;
+        cout << "\nAddress: " << address;
+        cout << "\nTelephone: " << telephone;
+        cout << "\nDriving License: " << license << endl;
+    }
+
+    static void showCount()
+    {
+        cout << "\nTotal Students: " << count << endl;
+    }
+
+    friend class Admin;
+
+    ~Student()
+    {
+        cout << "\nStudent object destroyed.";
+    }
+};
+
+int Student::count = 0;
+
+class Admin
+{
+public:
+    void displayDetails(Student &s)
+    {
+        cout << "\nStudent Details (Accessed by Friend Class):";
+        cout << "\nName: " << s.name;
+        cout << "\nRoll Number: " << s.rollNo;
+        cout << "\nTelephone: " << s.telephone << endl;
+    }
+};
+
+int main()
+{
+    Student s1;
+
+    Student *s2 = new Student("Vedant", 14, "SE", "A", "11-09-2007",
+                             "O+", "Pune", "9876543210", "MH1420201234");
+
+    s2->display();
+
+    Student s3(*s2);
+
+    cout << "\nCopied Student Details:";
+    s3.display();
+
+    Admin a;
+    a.displayDetails(*s2);
+
+    Student::showCount();
+
+    delete s2;
+
+    return 0;
+}

@@ -1,0 +1,92 @@
+#include <iostream>
+using namespace std;
+
+class Books {
+    string author, title, publisher;
+    double price;
+    int stock;
+
+public:
+    Books() {
+        author = "";
+        title = "";
+        publisher = "";
+        price = 0;
+        stock = 0;
+    }
+
+    void input() {
+        cout << "Enter title: ";
+        cin >> title;
+        cout << "Enter author: ";
+        cin >> author;
+        cout << "Enter publisher: ";
+        cin >> publisher;
+        cout << "Enter price: ";
+        cin >> price;
+        cout << "Enter stock: ";
+        cin >> stock;
+    }
+
+    void display() {
+        cout << "\nTitle: " << title;
+        cout << "\nAuthor: " << author;
+        cout << "\nPublisher: " << publisher;
+        cout << "\nPrice: " << price;
+        cout << "\nStock: " << stock << endl;
+    }
+
+    bool search(string t, string a) {
+        return title == t && author == a;
+    }
+
+    void sell(int copies) {
+        if (copies <= stock) {
+            cout << "Total cost: " << price * copies << endl;
+            stock -= copies;
+        } else {
+            cout << "Required copies not in stock.\n";
+        }
+    }
+};
+
+int main() {
+    int n;
+    cout << "Enter number of books: ";
+    cin >> n;
+
+    Books *b = new Books[n];
+
+    for (int i = 0; i < n; i++) {
+        cout << "\nEnter book details:\n";
+        b[i].input();
+    }
+
+    string t, a;
+    int copies, found = -1;
+
+    cout << "\nEnter title to search: ";
+    cin >> t;
+    cout << "Enter author: ";
+    cin >> a;
+
+    for (int i = 0; i < n; i++) {
+        if (b[i].search(t, a)) {
+            found = i;
+            break;
+        }
+    }
+
+    if (found != -1) {
+        b[found].display();
+        cout << "\nEnter number of copies required: ";
+        cin >> copies;
+        b[found].sell(copies);
+    } else {
+        cout << "Book not available.\n";
+    }
+
+    delete[] b;
+
+    return 0;
+}
